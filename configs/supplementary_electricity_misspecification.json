@@ -1,0 +1,17 @@
+{
+  "protocol": "deepar-electricity-weight-misspecification-v1",
+  "base_config": "configs/electricity.json",
+  "main_result_root": "outputs/electricity",
+  "output": "outputs/supplementary-deepar-weight-misspecification",
+  "methods": ["economic_only"],
+  "sigmas": [0.0, 0.05, 0.1, 0.3, 0.5, 0.8, 1.0],
+  "model_seeds": [11, 23, 37],
+  "weight_error_master_seed": 2026,
+  "weight_error_replications": 5,
+  "perturbation": "c_tilde_i = c_i * exp(sigma * z_i), z_i ~ N(0,1)",
+  "evaluation_weights": "unperturbed c_i",
+  "reuse_main_sigma_zero": true,
+  "hyperparameters_reselected": false,
+  "epoch_reselected_per_task": true,
+  "test_scores_frozen_at_pretest_cutoff": true
+}

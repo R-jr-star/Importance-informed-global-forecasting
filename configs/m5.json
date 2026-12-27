@@ -1,0 +1,27 @@
+{
+  "data": "datasets/m5/processed-price-tier-daily",
+  "output": "outputs/m5",
+  "internal_holdout": 7,
+  "history_length_limit": 49,
+  "history_length_design": {
+    "values_by_count": {
+      "6": [20, 26, 32, 38, 44, 49],
+      "9": [20, 24, 27, 31, 35, 38, 42, 46, 49]
+    },
+    "seed": 20261112,
+    "balanced": true
+  },
+  "lags": [1, 7],
+  "l2": [0.0, 0.01],
+  "variance_options": {"shrinkage_pseudocount": 10.0, "floor_fraction": 0.05},
+  "methods": {
+    "original": {"method": "original"},
+    "seasonal_naive": {"method": "seasonal_naive"},
+    "series_uniform": {"method": "uniform"},
+    "economic_only": {"method": "adaptive_risk", "alpha": 0.25, "beta": 0.0, "gamma": 0.0},
+    "economic_length": {"method": "adaptive_risk", "alpha": 0.25, "beta": 1.0, "gamma": 0.0},
+    "economic_variance": {"method": "adaptive_risk", "alpha": 0.25, "beta": 0.0, "gamma": 1.0},
+    "inverse_variance": {"method": "adaptive_risk", "alpha": 0.0, "beta": 1.0, "gamma": 1.0},
+    "adaptive_risk": {"method": "adaptive_risk", "alpha": 0.25, "beta": 1.0, "gamma": 1.0}
+  }
+}
